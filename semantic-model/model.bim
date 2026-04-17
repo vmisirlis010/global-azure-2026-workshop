@@ -1,0 +1,184 @@
+{
+  "name": "Survey Analytics",
+  "compatibilityLevel": 1605,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "gold_survey_analytics",
+        "lineageTag": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+        "columns": [
+          {
+            "name": "response_id",
+            "dataType": "string",
+            "sourceColumn": "response_id",
+            "lineageTag": "col-response_id"
+          },
+          {
+            "name": "start_time",
+            "dataType": "dateTime",
+            "sourceColumn": "start_time",
+            "lineageTag": "col-start_time",
+            "formatString": "General Date"
+          },
+          {
+            "name": "completion_time",
+            "dataType": "dateTime",
+            "sourceColumn": "completion_time",
+            "lineageTag": "col-completion_time",
+            "formatString": "General Date"
+          },
+          {
+            "name": "role",
+            "dataType": "string",
+            "sourceColumn": "role",
+            "lineageTag": "col-role"
+          },
+          {
+            "name": "cloud_experience",
+            "dataType": "string",
+            "sourceColumn": "cloud_experience",
+            "lineageTag": "col-cloud_experience"
+          },
+          {
+            "name": "cloud_platform",
+            "dataType": "string",
+            "sourceColumn": "cloud_platform",
+            "lineageTag": "col-cloud_platform"
+          },
+          {
+            "name": "fabric_experience",
+            "dataType": "string",
+            "sourceColumn": "fabric_experience",
+            "lineageTag": "col-fabric_experience"
+          },
+          {
+            "name": "ai_excitement",
+            "dataType": "int64",
+            "sourceColumn": "ai_excitement",
+            "lineageTag": "col-ai_excitement",
+            "formatString": "0"
+          },
+          {
+            "name": "favorite_language",
+            "dataType": "string",
+            "sourceColumn": "favorite_language",
+            "lineageTag": "col-favorite_language"
+          },
+          {
+            "name": "coffee_count",
+            "dataType": "string",
+            "sourceColumn": "coffee_count",
+            "lineageTag": "col-coffee_count"
+          },
+          {
+            "name": "response_duration_seconds",
+            "dataType": "int64",
+            "sourceColumn": "response_duration_seconds",
+            "lineageTag": "col-response_duration_seconds",
+            "formatString": "0"
+          },
+          {
+            "name": "is_azure_user",
+            "dataType": "string",
+            "sourceColumn": "is_azure_user",
+            "lineageTag": "col-is_azure_user"
+          },
+          {
+            "name": "has_fabric_experience",
+            "dataType": "string",
+            "sourceColumn": "has_fabric_experience",
+            "lineageTag": "col-has_fabric_experience"
+          },
+          {
+            "name": "ai_excitement_level",
+            "dataType": "string",
+            "sourceColumn": "ai_excitement_level",
+            "lineageTag": "col-ai_excitement_level"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "gold_survey_analytics",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "gold_survey_analytics",
+              "schemaName": "dbo",
+              "expressionSource": "DatabaseQuery"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Responses",
+            "expression": "COUNTROWS(gold_survey_analytics)",
+            "formatString": "#,0",
+            "lineageTag": "measure-total-responses"
+          },
+          {
+            "name": "Avg AI Excitement",
+            "expression": "AVERAGE(gold_survey_analytics[ai_excitement])",
+            "formatString": "0.0",
+            "lineageTag": "measure-avg-ai"
+          },
+          {
+            "name": "Azure Users %",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(gold_survey_analytics), gold_survey_analytics[is_azure_user] = \"Yes\"), COUNTROWS(gold_survey_analytics)) * 100",
+            "formatString": "0.0\"%\"",
+            "lineageTag": "measure-azure-pct"
+          },
+          {
+            "name": "Fabric Experienced %",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(gold_survey_analytics), gold_survey_analytics[fabric_experience] IN {\"Yes\", \"Tried it\", \"Use it regularly\"}), COUNTROWS(gold_survey_analytics)) * 100",
+            "formatString": "0.0\"%\"",
+            "lineageTag": "measure-fabric-pct"
+          },
+          {
+            "name": "High AI Excitement %",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS(gold_survey_analytics), gold_survey_analytics[ai_excitement_level] = \"High\"), COUNTROWS(gold_survey_analytics)) * 100",
+            "formatString": "0.0\"%\"",
+            "lineageTag": "measure-high-ai-pct"
+          },
+          {
+            "name": "Response Count",
+            "expression": "COUNTROWS(gold_survey_analytics)",
+            "formatString": "#,0",
+            "lineageTag": "measure-response-count"
+          },
+          {
+            "name": "Max AI Excitement",
+            "expression": "MAX(gold_survey_analytics[ai_excitement])",
+            "formatString": "0",
+            "lineageTag": "measure-max-ai"
+          },
+          {
+            "name": "Min AI Excitement",
+            "expression": "MIN(gold_survey_analytics[ai_excitement])",
+            "formatString": "0",
+            "lineageTag": "measure-min-ai"
+          },
+          {
+            "name": "Avg Response Duration",
+            "expression": "AVERAGE(gold_survey_analytics[response_duration_seconds])",
+            "formatString": "0.0",
+            "lineageTag": "measure-avg-duration"
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DatabaseQuery",
+        "kind": "m",
+        "expression": "let\n    Source = Sql.Database(\"fl3hyxbgeife3lwaxzvr3rsj3q-2caxtue5kdtuxkmhp2g2arpyvy.datawarehouse.fabric.microsoft.com\", \"SurveyLakehouse\")\nin\n    Source"
+      }
+    ]
+  }
+}
